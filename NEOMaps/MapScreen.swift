@@ -49,7 +49,11 @@ final class MapViewModel: ObservableObject {
             route = first
             destinationName = place.name ?? query
             camera = .rect(first.polyline.boundingMapRect)
-            message = "\(first.distance / 1000, specifier: "%.1f") km • \(Int(first.expectedTravelTime / 60)) min"
+            message = String(
+    format: "%.1f km • %d min",
+    first.distance / 1000,
+    Int(first.expectedTravelTime / 60)
+)
         } catch {
             message = "Route error: \(error.localizedDescription)"
         }
@@ -78,7 +82,7 @@ struct MapScreen: View {
                 Map(position: $model.camera) {
                     UserAnnotation()
                     if let route = model.route {
-                        MapPolyline(route: route).stroke(.cyan, lineWidth: 6)
+                        MapPolyline(route.polyline).stroke(.cyan, lineWidth: 6)
                     }
                 }
                 .mapControls {
